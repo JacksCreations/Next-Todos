@@ -23,7 +23,8 @@
       "@/*": ["./*"],
       "@/prisma/*": ["./prisma/*"],
       "@/actions/*": ["./app/actions/*"],
-      "@/auth/*": ["./auth.ts"]
+      "@/auth/*": ["./auth.ts"],
+      "@/utils/*": ["./utils/*"]
     }
   },
   "include": ["next-env.d.ts", ".next/types/**/*.ts", "**/*.ts", "**/*.tsx"],

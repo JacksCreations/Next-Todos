@@ -5,6 +5,7 @@ import { auth } from "@/auth";
 
 export async function GET() {
   const session = await auth(); // ✅ Get session data
+  console.log("SESSION", session);
 
   if (!session || !session.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -14,9 +14,16 @@ datasource db {
 }
 
 model Task {
-  id Int @id @default(autoincrement())
-  title String
-
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  priority    String?   // "low", "medium", "high"
+  dueDate     DateTime?
+  completed   Boolean   @default(false)
+  subTasks    String[]  // JSON array of subtask strings
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  userId      String?   // For connecting tasks to users
 }
 
 model User {
@@ -27,3 +34,4 @@ model User {
   githubId String? @unique
   createdAt DateTime @default(now())
 }
+
